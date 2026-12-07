@@ -30,8 +30,23 @@ mkdir -p "$WORKTREES" "$INBOX" "$TRIAGE" "$NOAUTH" "$ROOT/logs" "$ROOT/images"
 log() { printf '[%s] %s\n' "$(date +%H:%M:%S)" "$*"; }
 
 ask() {
+  # 无人值守：自动放行工具，并挡住外联、递归删除和凭证读取。
   env -u GH_TOKEN -u GITHUB_TOKEN GH_CONFIG_DIR="$NOAUTH" \
-    cmd --yolo -p "$(cat "prompts/$1.md")
+    agent --always-approve \
+      --deny 'Bash(curl *)' \
+      --deny 'Bash(wget *)' \
+      --deny 'Bash(ssh *)' \
+      --deny 'Bash(scp *)' \
+      --deny 'Bash(rm -r *)' \
+      --deny 'Bash(rm -rf *)' \
+      --deny 'Edit(.git/**)' \
+      --deny 'Edit(.commandcode/**)' \
+      --deny 'Read(~/.ssh/**)' \
+      --deny 'Read(~/.aws/**)' \
+      --deny 'Read(.env*)' \
+      --deny 'WebFetch' \
+      --deny 'WebSearch' \
+      -p "$(cat "prompts/$1.md")
 
 $2" >> "$ROOT/logs/$3.log" 2>&1
 }
