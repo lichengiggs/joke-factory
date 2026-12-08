@@ -26,3 +26,12 @@
 
 来源：issues/72
 灵感：[@luffyxiaohan](https://github.com/luffyxiaohan)
+
+## 82
+
+我陪领导去答疑，负责翻口径。他穿皮衣，拉链拉到顶，对面一排人轮流提问。每来一句，他就说问得太好了，我捏着页脚。问完十二句，页脚还热着，口径停在第一页。
+
+![82](images/82.jpg)
+
+来源：issues/82
+灵感：[@aicoder2048](https://github.com/aicoder2048)
